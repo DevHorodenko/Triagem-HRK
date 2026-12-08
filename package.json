@@ -5,7 +5,7 @@
   "description": "Pré-triagem veterinária para cães e gatos: formulário do tutor, semáforo de urgência e hipóteses para o veterinário.",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.js",
     "start": "npx --yes serve ."
   },
   "author": "HRK Soluções",
