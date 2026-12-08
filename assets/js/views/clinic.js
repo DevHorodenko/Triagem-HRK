@@ -5,6 +5,44 @@
 import { SYMPTOMS, DURATIONS, INTENSITIES, HISTORY, URGENCY } from '../data.js';
 import { findBreed, fmtAge, fmtKg } from '../engine.js';
 import { esc, ago, hhmm, sortWaiting } from '../util.js';
+import { getAnalyzer } from '../ai/client.js';
+
+/* ---------- camada de IA ---------- */
+let analyzer; // undefined: verificando; null: indisponível
+const loading = new Set();
+
+function aiHtml(p) {
+  const head = '<div class="aihead"><h4>Análise com IA</h4><span class="aitag">segunda camada</span></div>';
+  if (analyzer === undefined) return `${head}<p class="disc">Verificando se a IA está disponível…</p>`;
+  if (analyzer === null) {
+    return `${head}<p class="disc" style="margin-top:0">A IA não está ativa nesta versão. Quando ativada, ela escreve um resumo do caso e sugere hipóteses que a base não trouxe, sem mexer no semáforo de urgência.</p>`;
+  }
+  if (loading.has(p.id)) {
+    return `${head}<div class="aiwait" aria-busy="true"><i></i><i></i><i></i></div><p class="disc">Analisando o caso de ${esc(p.pet)}…</p>`;
+  }
+  if (!p.ai) {
+    return `${head}<p class="disc" style="margin-top:0">Gera um resumo clínico do relato e sugere até 3 hipóteses que a base de regras não trouxe.</p>
+      <button class="btn sm g" type="button" data-a="ai" data-id="${p.id}">Gerar resumo e hipóteses extras</button>`;
+  }
+  const sug = p.ai.sugestoes.length
+    ? p.ai.sugestoes.map((s) => `
+      <div class="aisug">
+        <div class="nm">${esc(s.nome)} <span class="aitag">sugestão da IA</span></div>
+        <p>${esc(s.justificativa)}</p>
+        ${s.exames.length ? `<small>Exames: ${s.exames.map(esc).join(' · ')}</small>` : ''}
+      </div>`).join('')
+    : '<p class="disc">A IA não sugeriu hipóteses além das da base.</p>';
+  return `${head}
+    <p class="aisum">${esc(p.ai.resumo)}</p>
+    ${sug}
+    <p class="disc">Gerado às ${hhmm(p.ai.t)}. Texto gerado por IA a partir do relato do tutor: revise antes de usar. <button class="lnk" type="button" data-a="ai" data-id="${p.id}">Gerar de novo</button></p>`;
+}
+
+function refreshAi(ctx) {
+  const box = document.getElementById('aibox');
+  const p = ctx.S.queue.find((x) => x.id === +box?.dataset.id);
+  if (box && p) box.innerHTML = aiHtml(p);
+}
 
 const VAX = { ok: 'Em dia', late: 'Atrasada', none: 'Nunca vacinou', unknown: 'Tutor não sabe' };
 const STATUS = { wait: 'Aguardando', room: 'Em atendimento', done: 'Atendido' };
@@ -105,6 +143,7 @@ function chartHtml(p, ctx) {
         <h4>Hipóteses para investigar</h4>
         ${r.hyps.length ? r.hyps.map(hypHtml).join('') : '<p class="empty">Sem sintomas suficientes para sugerir hipóteses.</p>'}
         <p class="disc">Apoio à decisão clínica. Compatibilidade relativa entre as hipóteses, calculada a partir do relato do tutor, da raça, da idade e do histórico. Não é diagnóstico.</p>
+        <section class="aibox" id="aibox" data-id="${p.id}" aria-live="polite">${aiHtml(p)}</section>
       </div>
       <div>
         <h4>Relato do tutor</h4>
@@ -126,6 +165,10 @@ function chartHtml(p, ctx) {
 
 function render(el, ctx) {
   const { S } = ctx;
+  if (analyzer === undefined && !render.started) {
+    render.started = true;
+    getAnalyzer().then((a) => { analyzer = a; refreshAi(ctx); }, () => { analyzer = null; refreshAi(ctx); });
+  }
   if (!S.queue.some((p) => p.id === S.sel)) S.sel = sortWaiting(S.queue, ctx.triageOf)[0]?.id ?? S.queue[0]?.id;
   const p = S.queue.find((x) => x.id === S.sel);
   el.innerHTML = `
@@ -145,6 +188,23 @@ function update(ctx, toast) {
 const byId = (b, ctx) => ctx.S.queue.find((p) => p.id === +b.dataset.id);
 
 const actions = {
+  async ai(b, ctx) {
+    const p = byId(b, ctx);
+    if (!p || !analyzer || loading.has(p.id)) return;
+    loading.add(p.id);
+    refreshAi(ctx);
+    try {
+      const r = await analyzer.analyze(p);
+      if (!r) throw new Error('A IA respondeu num formato inesperado. Tente de novo.');
+      p.ai = { ...r, t: Date.now() };
+      ctx.save();
+    } catch (err) {
+      ctx.toast(err?.code === 'rate_limited' || err?.code === 429 ? 'Muitas análises seguidas. Espere um pouco e tente de novo.' : (err?.message || 'Não foi possível gerar a análise.'), 'w');
+    } finally {
+      loading.delete(p.id);
+      refreshAi(ctx);
+    }
+  },
   qsel(b, ctx) {
     ctx.S.sel = +b.dataset.id;
     ctx.save();
