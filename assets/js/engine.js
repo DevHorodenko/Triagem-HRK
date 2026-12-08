@@ -151,7 +151,7 @@ function classify(p, hyps) {
   // A hipótese mais compatível também pesa, se tiver um sintoma-chave.
   const top = hyps[0];
   if (top && top.key && top.pct >= 30 && top.u !== 'green')
-    up(top.u, `Hipótese principal (${top.n}) costuma exigir atendimento ${top.u === 'red' ? 'imediato' : 'no mesmo dia'}`);
+    up(top.u, `Hipótese principal costuma exigir atendimento ${top.u === 'red' ? 'imediato' : 'no mesmo dia'}: ${top.n.toLowerCase()}`);
 
   // Remove motivos repetidos, mantendo os mais graves primeiro.
   const seen = new Set();
