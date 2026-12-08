@@ -7,8 +7,9 @@ import { seed, load, save as persist } from './store.js';
 import { SYMPTOMS, CONDITIONS, BREEDS } from './data.js';
 import { triage } from './engine.js';
 import tutor from './views/tutor.js';
+import clinic from './views/clinic.js';
 
-const VIEWS = { tutor };
+const VIEWS = { tutor, consultorio: clinic };
 const TABS = Object.keys(VIEWS);
 const $ = (s, r = document) => r.querySelector(s);
 
@@ -132,3 +133,5 @@ document.querySelectorAll('.spot').forEach((el) => el.addEventListener('pointerm
 ctx.renderAll();
 if (TABS.includes(location.hash.slice(1))) fromHash();
 else go('tutor');
+// Atualiza os tempos de espera.
+setInterval(() => { if (cur === 'consultorio') clinic.tick?.($('#v-consultorio'), ctx); }, 30_000);
