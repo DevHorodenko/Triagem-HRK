@@ -8,8 +8,9 @@ import { SYMPTOMS, CONDITIONS, BREEDS } from './data.js';
 import { triage } from './engine.js';
 import tutor from './views/tutor.js';
 import clinic from './views/clinic.js';
+import base from './views/base.js';
 
-const VIEWS = { tutor, consultorio: clinic };
+const VIEWS = { tutor, consultorio: clinic, base };
 const TABS = Object.keys(VIEWS);
 const $ = (s, r = document) => r.querySelector(s);
 
