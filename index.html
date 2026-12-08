@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triagem HRK · Pré-triagem veterinária</title>
+<meta name="claude:search" content="Landing page e demo funcional de pré-triagem para clínicas veterinárias de cães e gatos. O tutor preenche sintomas, raça, idade e histórico; o sistema mostra um semáforo de urgência e o painel do veterinário traz a fila do dia e hipóteses explicadas. Visual escuro com dourado. Também chamado de triagem veterinária ou fila de atendimento de clínica.">
+<meta name="description" content="Pré-triagem para clínicas veterinárias de cães e gatos: o tutor preenche um formulário antes da consulta, o sistema classifica a urgência e entrega ao veterinário hipóteses com base em sintomas, raça e histórico.">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F2C14E'/%3E%3Ccircle cx='16' cy='9' r='3.2' fill='%23121212'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23121212' opacity='.6'/%3E%3Ccircle cx='16' cy='23' r='3.2' fill='%23121212' opacity='.3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#topo"><i><svg viewBox="0 0 24 24" fill="#121212" aria-hidden="true"><ellipse cx="7" cy="9" rx="2" ry="2.6"/><ellipse cx="12" cy="6.5" rx="2" ry="2.6"/><ellipse cx="17" cy="9" rx="2" ry="2.6"/><path d="M12 11.5c-3 0-5.5 3.6-5.5 5.8 0 1.6 1.2 2.2 2.6 2.2 1.1 0 1.9-.6 2.9-.6s1.8.6 2.9.6c1.4 0 2.6-.6 2.6-2.2 0-2.2-2.5-5.8-5.5-5.8z"/></svg></i>Triagem HRK</a>
+  <nav aria-label="Seções">
+    <a href="#demo">Demo</a><a href="#problema">O problema</a><a href="#recursos">Recursos</a><a href="#seguranca">Segurança clínica</a><a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+<section class="band hero" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="kicker"><span class="dots" aria-hidden="true"><i class="bg-red"></i><i class="bg-yellow"></i><i class="bg-green"></i></span>Sistema sob medida para clínicas veterinárias</span>
+      <h1><span>O paciente chega</span> <span style="animation-delay:.08s">à consulta com</span> <span style="animation-delay:.16s">a triagem já feita.</span></h1>
+    </div>
+    <div>
+      <p>O tutor responde um formulário curto antes de sair de casa. O sistema cruza sintomas, raça, idade e histórico, classifica a urgência e entrega ao veterinário as hipóteses para investigar.</p>
+      <ul class="nums" id="nums"></ul>
+      <div class="cta"><a class="btn g" href="#tutor">Testar como tutor</a><a class="btn" href="#consultorio">Ver o painel do veterinário</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="demo" style="padding-top:8px" aria-label="Demonstração">
+  <div class="wrap">
+    <div class="app">
+      <div class="abar">
+        <div class="tabs" role="tablist" aria-label="Telas do sistema">
+          <button class="tab" role="tab" id="t-tutor" data-go="tutor" aria-controls="v-tutor">Tutor</button>
+          <button class="tab" role="tab" id="t-consultorio" data-go="consultorio" aria-controls="v-consultorio">Consultório <b id="qcount" hidden></b></button>
+          <button class="tab" role="tab" id="t-base" data-go="base" aria-controls="v-base">Base clínica</button>
+        </div>
+        <div class="place"><span>Clínica Vila Serena (fictícia)</span><button class="lnk" data-a="reset">Reiniciar demo</button></div>
+      </div>
+
+      <div class="view" role="tabpanel" id="v-tutor" aria-labelledby="t-tutor"></div>
+      <div class="view" role="tabpanel" id="v-consultorio" aria-labelledby="t-consultorio"></div>
+      <div class="view" role="tabpanel" id="v-base" aria-labelledby="t-base"></div>
+    </div>
+    <p class="note">Demonstração com dados fictícios, salvos só no seu navegador. Conteúdo clínico ilustrativo: não substitui a avaliação de um médico-veterinário.</p>
+  </div>
+</section>
+
+<section class="band sec2 reveal" id="problema">
+  <div class="wrap">
+    <h2>"Ele está meio estranho" não diz quem precisa entrar primeiro</h2>
+    <p class="lead">Na maioria das clínicas a fila é por ordem de chegada, a recepção anota o que dá e o veterinário começa cada consulta do zero. Um gato com a bexiga obstruída pode esperar atrás de uma consulta de rotina.</p>
+    <div class="ba">
+      <div>
+        <h3>Como costuma ser</h3>
+        <ul><li>Fila por ordem de chegada, sem olhar a gravidade</li><li>Informações soltas no WhatsApp ou num papel da recepção</li><li>O veterinário pergunta tudo de novo na consulta</li><li>Predisposições da raça dependem da memória de quem atende</li></ul>
+      </div>
+      <div class="good">
+        <h3>Com a Triagem HRK</h3>
+        <ul><li>Semáforo de urgência assim que o tutor envia a ficha</li><li>Sintomas com duração e intensidade, histórico e vacinas organizados</li><li>Hipóteses ordenadas, com o motivo de cada uma</li><li>Exames sugeridos e perguntas prontas para a consulta</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec2 reveal" id="recursos">
+  <div class="wrap">
+    <h2>O que o sistema faz</h2>
+    <p class="lead">Do celular do tutor até a mesa do consultório, ajustado à rotina e aos protocolos da sua clínica.</p>
+    <div class="feat">
+      <div class="spot"><svg viewBox="0 0 44 44" fill="none" stroke="#F2C14E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="4" width="20" height="36" rx="4"/><path d="M18 13h8M18 19h8M18 25h5"/></svg><h3>Formulário do tutor</h3><p>Em linguagem simples, pelo celular: dados do pet, sintomas com duração e intensidade, vacinas e histórico.</p></div>
+      <div class="spot"><svg viewBox="0 0 44 44" fill="none" stroke="#F2C14E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="16" height="38" rx="8"/><circle cx="22" cy="12" r="3.5"/><circle cx="22" cy="22" r="3.5"/><circle cx="22" cy="32" r="3.5"/></svg><h3>Semáforo de urgência</h3><p>Sinais de alerta levam o caso ao vermelho na hora. O tutor recebe a orientação certa e a recepção já sabe quem entra primeiro.</p></div>
+      <div class="spot"><svg viewBox="0 0 44 44" fill="none" stroke="#F2C14E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34h28M8 26h20M8 18h24M8 10h14"/><circle cx="34" cy="10" r="3"/></svg><h3>Hipóteses explicadas</h3><p>Ordenadas por compatibilidade, levando em conta raça, idade, porte e histórico. Cada uma mostra o porquê, os exames e as perguntas.</p></div>
+      <div class="spot"><svg viewBox="0 0 44 44" fill="none" stroke="#F2C14E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="34" height="26" rx="3"/><path d="M16 39h12M22 33v6M11 14h6M11 20h6M11 26h6M21 14h12v12H21z"/></svg><h3>Painel do consultório</h3><p>Fila do dia já triada, ficha pronta quando o animal entra, reclassificação pelo veterinário e anotações da consulta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec2 reveal" id="seguranca">
+  <div class="wrap">
+    <h2>Apoio ao veterinário, nunca diagnóstico para o tutor</h2>
+    <p class="lead">A responsabilidade clínica continua com quem atende. O sistema organiza a informação e aponta caminhos; quem decide é o veterinário.</p>
+    <div class="safe">
+      <div><h3>O tutor vê</h3><p>Só a orientação de urgência: venha agora, será atendido hoje com prioridade, ou aguarde por ordem de chegada. Nenhuma hipótese de doença aparece para ele.</p><div class="light yellow" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <div><h3>O veterinário vê</h3><p>Hipóteses com o motivo de cada uma, exames sugeridos e perguntas para a consulta. Pode reclassificar a urgência a qualquer momento.</p><div class="why"><span class="breed">Raça predisposta</span><span class="hist">Histórico</span><span>Sintomas</span><span class="age">Idade</span></div></div>
+    </div>
+    <p class="note">A base de sintomas, raças e condições é revisada e ajustada junto com o veterinário responsável antes do uso real.</p>
+  </div>
+</section>
+
+<section class="band sec2 reveal" id="como">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <p class="lead">Nada de sistema pronto que obriga a mudar a rotina. Eu adapto a triagem à sua clínica.</p>
+    <div class="route">
+      <div class="stop"><h3>Conversa</h3><p>Entendo como a recepção e os atendimentos funcionam hoje e o que mais atrasa a triagem.</p></div>
+      <div class="stop"><h3>Base revisada</h3><p>Ajustamos juntos sintomas, raças, condições e regras de urgência aos protocolos da clínica.</p></div>
+      <div class="stop"><h3>Teste na rotina</h3><p>Você usa uma versão de teste com casos reais antes de decidir qualquer coisa.</p></div>
+      <div class="stop"><h3>Melhoria contínua</h3><p>Ajustes e novas funções conforme o uso, com atualizações publicadas sem parar a clínica.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band guar">
+  <div class="wrap">
+    <h2>Se não funcionar, ou se você não gostar, não paga.</h2>
+    <p>Antes de começar, a gente combina por escrito o que significa "funcionar" para a sua clínica. O risco fica comigo.</p>
+  </div>
+</section>
+
+<section class="band sec2 contact" id="contato">
+  <div class="wrap">
+    <div><h2>Quer ver isso com os casos da sua clínica?</h2><p class="lead" style="margin-bottom:0">Me chama no Instagram e conta como funciona o atendimento hoje. Respondo pessoalmente.</p></div>
+    <div class="cta"><a class="btn g" href="https://instagram.com/hrksolucoes">Chamar no Instagram</a><span class="note" style="align-self:center;margin:0">@hrksolucoes</span></div>
+  </div>
+</section>
+</main>
+
+<footer class="ft"><div class="wrap"><span>HRK Soluções · Sistemas sob medida para pequenos negócios</span><a href="https://instagram.com/hrksolucoes">@hrksolucoes</a></div></footer>
+
+<div id="toasts" aria-live="polite"></div>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
