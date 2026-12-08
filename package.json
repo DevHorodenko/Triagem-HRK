@@ -9,5 +9,11 @@
     "start": "npx --yes serve ."
   },
   "author": "HRK Soluções",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
