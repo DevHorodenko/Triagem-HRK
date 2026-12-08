@@ -87,7 +87,7 @@ function stepSymptoms(d) {
     <div id="picked">${picked(d)}</div>
     <div style="display:grid;gap:10px">
       <input class="inp" id="sq" type="search" placeholder="Buscar sintoma (ex.: vômito, tosse)" value="${esc(q)}" autocomplete="off">
-      <div class="chips">${[['all', 'Todos'], ...GROUPS.map((g) => [g.id, g.label])].map(([id, l]) =>
+      <div class="chips scroll">${[['all', 'Todos'], ...GROUPS.map((g) => [g.id, g.label])].map(([id, l]) =>
         `<button type="button" class="chip" data-a="grp" data-v="${id}" aria-pressed="${grp === id}">${l}</button>`).join('')}</div>
     </div>
     <div class="chips" id="symlist">${symList(d)}</div>`;

@@ -277,6 +277,8 @@ select.inp { appearance: none; background: var(--bg) url("data:image/svg+xml,%3C
 @media (max-width: 560px) {
   .feat, .route { grid-template-columns: 1fr }
   .review div { grid-template-columns: 1fr; gap: 2px }
+  .chips.scroll { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px; padding: 0 18px 4px; scrollbar-width: none }
+  .chips.scroll .chip { flex: 0 0 auto }
   .hyp .more { grid-template-columns: 1fr; padding-left: 14px }
   .place { margin-left: 0 }
 }

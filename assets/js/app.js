@@ -53,8 +53,11 @@ function go(name, scroll) {
     });
     VIEWS[name].render($(`#v-${name}`), ctx);
   };
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(swap);
-  else swap();
+  const animate = cur !== name && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (animate) {
+    const vt = document.startViewTransition(swap);
+    vt.ready.catch(() => {}); // transição abortada não é erro
+  } else swap();
   if (location.hash.slice(1) !== name) history.replaceState(null, '', `#${name}`);
   if (scroll) $('#demo').scrollIntoView({ behavior: 'smooth' });
 }
